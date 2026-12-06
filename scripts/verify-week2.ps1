@@ -164,6 +164,8 @@ try {
     $ErrorActionPreference = 'Continue'
     & dotnet $clientDll $script:baseUrl > (Join-Path $artifacts 'client-offline.log') 2>&1
     $offlineExit = $LASTEXITCODE
+    $global:LASTEXITCODE = 0
+
     $ErrorActionPreference = 'Stop'
     Assert-True ($offlineExit -eq 1) 'Client must return exit code 1 when API is offline.'
     $results.Add([pscustomobject]@{Test='Client handles offline API';Method='CLI';Path='Sensor.Client';Expected=1;Actual=$offlineExit;Passed=$true;Location='';Body='Connection failure handled'})
