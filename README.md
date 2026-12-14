@@ -135,3 +135,5 @@ Chạy các lệnh từ thư mục gốc của repository. Chi tiết xem báo c
 - [Báo cáo và hướng dẫn demo tuần 3](docs/tien-do-tuan-3.md)
 - [Minh chứng tuần 2](docs/minh-chung/ket-qua-tuan-2.md)
 - [Minh chứng tuần 3](docs/minh-chung/ket-qua-tuan-3.md)
+- [Báo cáo thực hành tuần 4 - GraphQL](docs/tien-do-tuan-4.md)
+- [Báo cáo thực hành tuần 5 - gRPC](docs/tien-do-tuan-5.md)
