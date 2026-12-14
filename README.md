@@ -1,7 +1,8 @@
 # Hệ thống giám sát cảm biến IoT
 
 Bài tập lớn học phần **Phát triển ứng dụng phân tán**, đề tài 06.
-Mốc hiện tại: **tuần 3 - SignalR thời gian thực** trên C#/.NET 10.
+Mốc hiện tại: **tuần 5**. Phần IoT dừng ở **tuần 3 - SignalR thời gian thực**; tuần 4 (GraphQL) và
+tuần 5 (gRPC) là bài thực hành riêng, nằm ngoài kiến trúc IoT. Công nghệ: C#/.NET 10.
 
 ## Đã thực hiện
 
@@ -9,11 +10,15 @@ Mốc hiện tại: **tuần 3 - SignalR thời gian thực** trên C#/.NET 10.
 - Tuần 3: SignalR Hub, Console Monitor, Caller/All/Group, dữ liệu đo và cảnh báo realtime.
 - Theo dõi tất cả hoặc từng cảm biến; hủy theo dõi; xử lý Reconnecting/Reconnected/Closed và tự tham gia lại nhóm.
 - Kiểm tra dữ liệu đầu vào, trạng thái HTTP và log các thành phần.
+- Tuần 4: bài thực hành 4.2, GraphQL BookCatalog (thư mục `BookCatalogPractice/`), không thuộc kiến trúc IoT.
+- Tuần 5: bài thực hành 5.2, gRPC Calculator (thư mục `CalcGrpcPractice/`), không thuộc kiến trúc IoT.
 
 Dữ liệu đang lưu trong bộ nhớ và mất khi API khởi động lại. Chưa triển khai RabbitMQ,
 Monitor Worker, database, Notification Service độc lập, Web Dashboard hoặc Docker.
-Đây là bản tiến độ tuần 3; các thành phần còn lại thuộc các mốc sau.
-Mốc tuần được đối chiếu theo bài thực hành 1.2, 2.2 và 3.2 vì chưa có lịch tiến độ riêng của giảng viên.
+Phần IoT hiện ở mốc tuần 3; các thành phần còn lại thuộc các mốc sau (RabbitMQ ở bài 6.2-7.2, Docker ở bài 8.2).
+Mốc tuần được đối chiếu theo các bài thực hành vì chưa có lịch tiến độ riêng của giảng viên.
+Bài thực hành tuần 4 và 5 là các solution độc lập, không nằm trong `IoTSensorMonitoring.slnx`
+và không ảnh hưởng đến các script kiểm chứng của hệ thống IoT.
 
 ## Chạy demo tuần 3
 
@@ -111,6 +116,19 @@ vào artifacts/. Tuần 2: 32 kiểm tra REST. Tuần 3: 24 kiểm tra tích h�
 bao gồm hai kết nối, Console Monitor thật, đúng phạm vi gửi, ngưỡng cảnh báo,
 đăng ký chồng nhóm không nhận trùng, reconnect/rejoin và Closed.
 Workflow GitHub Actions chạy cả hai script khi push/PR.
+
+## Bài thực hành riêng (tuần 4 và 5)
+
+Hai thư mục dưới đây là bài thực hành trên lớp, mỗi thư mục có solution riêng.
+Chúng không thuộc kiến trúc IoT của đề tài và không được build bởi workflow CI.
+Cả hai cùng dùng cổng 5200 nên không chạy đồng thời.
+
+| Bài | Thư mục | Chạy server | Chạy client |
+|---|---|---|---|
+| 4.2 GraphQL BookCatalog | `BookCatalogPractice/` | `dotnet run --project BookCatalogPractice/src/BookGraphqlApi --urls http://localhost:5200` | `dotnet run --project BookCatalogPractice/src/BookGraphqlClient -- http://localhost:5200` |
+| 5.2 gRPC Calculator | `CalcGrpcPractice/` | `dotnet run --project CalcGrpcPractice/src/CalcGrpcService --urls http://localhost:5200` | `dotnet run --project CalcGrpcPractice/src/CalcGrpcClient` |
+
+Chạy các lệnh từ thư mục gốc của repository. Chi tiết xem báo cáo tuần 4 và tuần 5.
 
 - [API REST](docs/api.md)
 - [Báo cáo tiến độ tuần 1-2](docs/tien-do-tuan-1-2.md)
